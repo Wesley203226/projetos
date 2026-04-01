@@ -1,0 +1,105 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0rem;
+  }
+
+  * {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background-color: #0a0a0a;
+    color: #f5f5f5;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: #CCFF00;
+    color: #0a0a0a;
+  }
+}
+
+@layer utilities {
+  .font-mono-brutal {
+    font-family: 'Space Mono', monospace;
+  }
+
+  .text-stroke {
+    -webkit-text-stroke: 2px #f5f5f5;
+    color: transparent;
+  }
+
+  .text-stroke-accent {
+    -webkit-text-stroke: 2px #CCFF00;
+    color: transparent;
+  }
+
+  .brutal-border {
+    border: 3px solid #f5f5f5;
+  }
+
+  .brutal-border-accent {
+    border: 3px solid #CCFF00;
+  }
+
+  .brutal-shadow {
+    box-shadow: 6px 6px 0px #CCFF00;
+  }
+
+  .brutal-shadow-white {
+    box-shadow: 6px 6px 0px #f5f5f5;
+  }
+
+  .marquee {
+    animation: marquee 20s linear infinite;
+  }
+
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  .pulse-glow {
+    animation: pulseGlow 2s ease-in-out infinite;
+  }
+
+  @keyframes pulseGlow {
+    0%, 100% { box-shadow: 0 0 5px #CCFF00, 0 0 10px #CCFF00; }
+    50% { box-shadow: 0 0 20px #CCFF00, 0 0 40px #CCFF00; }
+  }
+
+  .count-up {
+    animation: countFade 0.6s ease-out;
+  }
+
+  @keyframes countFade {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .slide-in-left {
+    animation: slideInLeft 0.8s ease-out;
+  }
+
+  @keyframes slideInLeft {
+    from { opacity: 0; transform: translateX(-60px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  .slide-in-right {
+    animation: slideInRight 0.8s ease-out;
+  }
+
+  @keyframes slideInRight {
+    from { opacity: 0; transform: translateX(60px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+}
+
